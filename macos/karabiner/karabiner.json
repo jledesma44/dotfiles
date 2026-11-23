@@ -2465,12 +2465,12 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Open -a 'Preview.app'",
+                                "description": "Open -a 'Desktop Telly.app'",
                                 "from": {
                                     "key_code": "5",
                                     "modifiers": { "optional": ["any"] }
                                 },
-                                "to": [{ "shell_command": "open -a 'Preview.app'" }],
+                                "to": [{ "shell_command": "open -a 'Desktop Telly.app'" }],
                                 "type": "basic"
                             },
                             {
@@ -4034,8 +4034,7 @@
                     }
                 ]
             },
-            "name": "Default",
-            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+            "name": "Default"
         }
     ]
 }
