@@ -1,0 +1,36 @@
+- defaults:
+    link:
+      relink: true
+      create: true
+
+- clean: ["~", "~/.config"]
+
+- create:
+    - ~/Development
+    - ~/Writing
+    - ~/Bin
+
+- link:
+    ~/.config/hypr: imacarch-pro/hypr
+    ~/.config/kmonad: imacarch-pro/kmonad
+    ~/.config/pulse: imacarch-pro/pulse
+    ~/.config/rofi: imacarch-pro/rofi
+    ~/Pictures: imacarch-pro/Pictures
+
+- shell:
+    - command: imacarch-pro/1.Scripts/packages_install_update.zsh
+      stdout: true
+      stderr: true
+      stdin: true
+    - command: imacarch-pro/1.Scripts/tailscale-services.zsh
+      stdout: true
+      stderr: true
+      stdin: true
+    - command: imacarch-pro/1.Scripts/syncthing-services.zsh
+      stdout: true
+      stderr: true
+      stdin: true
+    - command: imacarch-pro/1.Scripts/imacpro-hardware-fixes.zsh
+      stdout: true
+      stderr: true
+      stdin: true
