@@ -20,3 +20,7 @@
       stdout: true
       stderr: true
       stdin: true
+    - command: imacarch-pro/1.Scripts/setup-kmonad.zsh
+      stdout: true
+      stderr: true
+      stdin: true
