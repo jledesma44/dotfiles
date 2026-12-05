@@ -110,6 +110,7 @@ alias kittyconfig="nvim ~/.config/kitty/kitty.conf"
 alias kittycolors="kitten themes"
 alias sshconfig="nvim ~/.ssh/config"
 alias reloadzsh="source ~/.zshrc"
+alias reloadomarchy="omarchy-restart-shell"
 alias nvimconfig="nvim .config/nvim"
 alias gitconfig="nvim ~/.gitconfig"
 
