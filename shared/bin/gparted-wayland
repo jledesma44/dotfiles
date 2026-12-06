@@ -1,0 +1,10 @@
+#!/bin/bash
+# Launch GParted as root on the Wayland session.
+# pkexec wipes the environment, so pass the Wayland socket through and force
+# GTK's native Wayland backend. Running /usr/bin/gparted as root keeps its
+# script's safety steps (blocking automount while partitioning).
+exec pkexec env \
+  WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}" \
+  XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+  GDK_BACKEND=wayland \
+  /usr/bin/gparted "$@"
