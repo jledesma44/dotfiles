@@ -1,0 +1,9 @@
+#!/bin/bash
+# Launch Raspberry Pi Imager as root on the Wayland session.
+# pkexec wipes the environment, so the root copy can't find the display on its
+# own; pass the Wayland socket through and force Qt's native Wayland backend.
+exec pkexec env \
+  WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}" \
+  XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+  QT_QPA_PLATFORM=wayland \
+  /usr/bin/rpi-imager "$@"
