@@ -1,0 +1,30 @@
+#!/bin/bash
+# Brightness control for the iMac16,2 4K panel.
+# The panel is on DP-3, so omarchy-brightness-display treats it as an external
+# monitor and tries DDC (which fails). Its real backlight is the firmware's
+# ACPI device acpi_video0 (needs kernel option acpi_backlight=video, set in
+# /etc/limine-entry-tool.d/backlight.conf).
+# Usage: imac-brightness up|down|up1|down1|max|min
+
+device=acpi_video0
+
+current() { brightnessctl -d "$device" -m | awk -F, '{ gsub("%", "", $4); print $4 }'; }
+
+exec {lock_fd}>"${XDG_RUNTIME_DIR:-/tmp}/imac-brightness.lock"
+flock -n "$lock_fd" || exit 0
+
+cur=$(current) || exit 1
+case "$1" in
+  up)   (( cur < 5 )) && t=$((cur + 1)) || t=$((cur + 5)) ;;
+  down) (( cur <= 5 )) && t=$((cur - 1)) || t=$((cur - 5)) ;;
+  up1)   t=$((cur + 1)) ;;
+  down1) t=$((cur - 1)) ;;
+  max)  t=100 ;;
+  min)  t=1 ;;
+  *) echo "usage: $0 up|down|up1|down1|max|min" >&2; exit 1 ;;
+esac
+(( t > 100 )) && t=100
+(( t < 1 )) && t=1
+
+brightnessctl -d "$device" set "$t%" >/dev/null
+omarchy-osd -i brightness -p "$(current)"
