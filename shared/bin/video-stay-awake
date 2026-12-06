@@ -1,0 +1,53 @@
+#!/bin/bash
+# Keep the display awake while Firefox or Chromium is playing media.
+# Turns Omarchy's "stay awake" on when playback starts and back off after
+# GRACE seconds with no playback. A stay-awake you enabled by hand is left alone.
+
+GRACE=${VIDEO_STAY_AWAKE_GRACE:-30}   # seconds of no playback before allowing idle
+INTERVAL=${VIDEO_STAY_AWAKE_INTERVAL:-5}
+PLAYERS_RE='^org\.mpris\.MediaPlayer2\.(firefox|chromium|chrome)'
+
+STAY_AWAKE_FILE="$HOME/.local/state/omarchy/indicators/stay-awake"
+OWNED_FILE="$HOME/.local/state/video-stay-awake/owned"
+mkdir -p "${OWNED_FILE%/*}"
+
+browser_playing() {
+  local name
+  for name in $(busctl --user list --no-legend 2>/dev/null | awk '{print $1}' | grep -E "$PLAYERS_RE"); do
+    busctl --user get-property "$name" /org/mpris/MediaPlayer2 \
+      org.mpris.MediaPlayer2.Player PlaybackStatus 2>/dev/null | grep -q '"Playing"' && return 0
+  done
+  return 1
+}
+
+release() {
+  if [[ -f $OWNED_FILE ]]; then
+    rm -f "$OWNED_FILE"
+    [[ -f $STAY_AWAKE_FILE ]] && omarchy-toggle-idle allow-idle >/dev/null
+  fi
+}
+trap 'release; exit 0' INT TERM
+
+last_playing=0
+user_overrode=0
+
+while true; do
+  now=$(date +%s)
+
+  if browser_playing; then
+    last_playing=$now
+    if [[ -f $OWNED_FILE && ! -f $STAY_AWAKE_FILE ]]; then
+      # We had it on, but the user turned it off by hand: respect that until playback stops.
+      rm -f "$OWNED_FILE"
+      user_overrode=1
+    elif [[ ! -f $STAY_AWAKE_FILE && $user_overrode -eq 0 ]]; then
+      omarchy-toggle-idle stay-awake >/dev/null
+      touch "$OWNED_FILE"
+    fi
+  elif (( now - last_playing >= GRACE )); then
+    release
+    user_overrode=0
+  fi
+
+  sleep "$INTERVAL"
+done
