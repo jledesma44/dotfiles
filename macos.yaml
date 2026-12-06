@@ -7,6 +7,7 @@
 
 - link:
     ~/.config/karabiner: macos/karabiner
+    ~/.config/kitty-local: macos/kitty
 
 - shell:
     - command: macos/1.Scripts/setup_homebrew.zsh

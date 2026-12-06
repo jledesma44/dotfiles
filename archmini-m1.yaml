@@ -26,6 +26,7 @@
     ~/.config/waybar: archmini-m1/waybar
     ~/.config/wireplumber: archmini-m1/wireplumber
     ~/Pictures: archmini-m1/Pictures
+    ~/.config/kitty-local: archmini-m1/kitty
 
 - shell:
     - command: archmini-m1/1.Scripts/packages_install_update.zsh

@@ -20,6 +20,7 @@
     ~/.config/waybar: archbook/waybar
     ~/.config/wireplumber: archbook/wireplumber
     ~/Pictures: archbook/Pictures
+    ~/.config/kitty-local: archbook/kitty
 
 - shell:
     - command: archbook/1.Scripts/packages_install_update.zsh

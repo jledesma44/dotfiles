@@ -16,3 +16,9 @@ wlogout/styles/colors.css
 
 #kitty settings
 shared/kitty/kitty.conf
+
+# Backups the jledesma44.monitor display plugin keeps (last 5)
+monitors.lua.bak.*
+
+#Karabiner automatic backups
+macos/karabiner/automatic_backups/
